@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-sidebar: #0f172a;
+  --color-primary-main: #2563eb;
+  --color-accent-main: #f59e0b;
+  --color-text-main: #1e293b;
+  --color-text-muted: #64748b;
+  --color-bg-main: #f1f5f9;
+  --color-border-main: #e2e8f0;
+  --color-success-main: #22c55e;
+}
+
+@layer base {
+  body {
+    @apply bg-bg-main text-text-main font-sans antialiased;
+  }
+}
+
+.nav-item {
+  @apply flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors cursor-pointer;
+}
+
+.nav-item-active {
+  @apply bg-primary-main text-white;
+}
+
+.nav-item-inactive {
+  @apply text-white/70 hover:bg-white/10 hover:text-white;
+}
+
+.card-polish {
+  @apply bg-white border border-border-main rounded-xl shadow-sm p-6;
+}
+
+.badge-polish {
+  @apply px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider;
+}
+
+.badge-success {
+  @apply bg-green-100 text-green-700;
+}
+
+.badge-pending {
+  @apply bg-yellow-100 text-yellow-800;
+}
+
+.step-tracker-line {
+  @apply absolute left-[7px] top-5 bottom-[-20px] w-0.5 bg-border-main;
+}
+
+.step-dot {
+  @apply w-4 h-4 rounded-full border-2 border-white z-10 mt-1;
+}
+
+.step-dot-completed {
+  @apply bg-success-main;
+}
+
+.step-dot-active {
+  @apply bg-primary-main ring-4 ring-blue-100;
+}
+
+.step-dot-inactive {
+  @apply bg-border-main;
+}
